@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="description" content="صالون نورا بيوتى - خدمات العناية بالجمال والملكية في بريدة، المملكة العربية السعودية. حمام مغربي، تنظيف بشرة محترف، وخدمات الشعر." />
+    <meta name="keywords" content="صالون تجميل, سبا, بريدة, حمام مغربي, العناية بالبشرة, صالون نورا بيوتى" />
+    <title>صالون نورا بيوتى | Nora Beauty Salon</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: '#FAFAF8',
+              foreground: '#2D2D2D',
+              primary: '#C85A54',
+              secondary: '#8B9D83',
+              muted: '#E8D4C0',
+              accent: '#C85A54',
+              'accent-foreground': '#FFFFFF',
+              'muted-foreground': '#6B6B6B',
+            },
+            fontFamily: {
+              display: ['Poppins', 'sans-serif'],
+              body: ['Lora', 'serif'],
+              accent: ['Tajawal', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      body {
+        font-family: 'Tajawal', 'Lora', serif;
+        letter-spacing: 0.3px;
+        background-color: #FAFAF8;
+        color: #2D2D2D;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Tajawal', 'Poppins', sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      /* RTL Support overrides */
+      [dir="rtl"] {
+        font-family: 'Tajawal', sans-serif;
+      }
+      [dir="rtl"] .text-left { text-align: right; }
+      [dir="rtl"] .text-right { text-align: left; }
+
+      /* Smooth transitions for links and buttons */
+      button, a, input, select, textarea {
+        transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      /* Paper texture overlay design constraint */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      /* Animations system */
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes glow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(200, 90, 84, 0.3); }
+        50% { box-shadow: 0 0 0 8px rgba(200, 90, 84, 0); }
+      }
+
+      .animate-fade-in-up { animation: fadeInUp 0.6s ease-out; }
+      .animate-glow { animation: glow 2s infinite; }
+    </style>
+  </head>
+
+  <body>
+    <div id="root" class="min-h-screen bg-background text-foreground">
+      
+      <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center h-16">
+            <div class="flex-shrink-0">
+              <h1 id="nav-logo" class="text-xl md:text-2xl font-accent font-bold text-accent">صالون نورا بيوتى</h1>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+              <a href="#home" data-t="nav.home" class="text-sm font-medium hover:text-accent transition-colors">الرئيسية</a>
+              <a href="#services" data-t="nav.services" class="text-sm font-medium hover:text-accent transition-colors">الخدمات</a>
+              <a href="#about" data-t="nav.about" class="text-sm font-medium hover:text-accent transition-colors">عن الصالون</a>
+              <a href="#contact" data-t="nav.contact" class="text-sm font-medium hover:text-accent transition-colors">اتصل بنا</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <button id="lang-toggle-btn" class="px-3 py-1.5 rounded-full bg-muted text-foreground text-xs font-semibold hover:bg-accent hover:text-accent-foreground transition-colors">
+                English
+              </button>
+              <button data-t="nav.book" class="hidden sm:inline-flex bg-accent hover:bg-accent/90 text-accent-foreground text-sm font-medium px-4 py-2 rounded-md shadow-sm">
+                احجز الآن
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <section id="home" class="relative pt-32 pb-20 overflow-hidden min-h-[80vh] flex items-center">
+        <div class="absolute inset-0 z-0">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663596635380/m3AhZVZWf658h5Kix27EfK/hero-salon-4V63b6kA52yJrMapjjEiyH.webp" alt="Salon Interior" class="w-full h-full object-cover" />
+          <div id="hero-gradient" class="absolute inset-0 bg-gradient-to-l from-background/95 to-background/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div class="max-w-2xl">
+            <div class="animate-fade-in-up">
+              <p data-t="hero.badge" class="text-sm font-accent font-semibold text-accent mb-4 uppercase tracking-wider">
+                ✨ صالون فاخر
+              </p>
+              <h2 data-t="hero.title" class="text-4xl md:text-6xl font-accent font-bold text-foreground mb-6 leading-tight">
+                صالون نورا بيوتى
+              </h2>
+              <p data-t="hero.desc" class="text-xl text-foreground/80 mb-8 leading-relaxed max-w-xl">
+                استمتعي بأفضل خدمات العناية بالجمال في بريدة. من الحمام المغربي إلى العناية بالبشرة الاحترافية، نقدم خدمات فاخرة مصممة خصيصاً لاحتياجاتك.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-4">
+                <button data-t="hero.cta1" class="bg-accent hover:bg-accent/90 text-accent-foreground text-base px-8 py-4 rounded-lg shadow-md font-medium">
+                  احجز موعداً
+                </button>
+                <button data-t="hero.cta2" class="border border-accent text-accent hover:bg-accent/10 text-base px-8 py-4 rounded-lg font-medium">
+                  اعرف المزيد
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div id="about-grid" class="grid md:grid-cols-2 gap-12 items-center">
+            <div id="about-image-wrapper" class="order-2">
+              <div class="relative">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663596635380/m3AhZVZWf658h5Kix27EfK/salon-team-inbhFTGUfjCu8zWH7fkNVc.webp" alt="Our Team" class="rounded-2xl shadow-lg w-full" />
+                <div class="absolute -bottom-6 left-6 bg-accent text-accent-foreground p-6 rounded-xl shadow-lg">
+                  <p class="text-3xl font-display font-bold">4.3</p>
+                  <p class="text-sm font-semibold flex items-center gap-1">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <span data-t="about.rating_label">تقييم</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div id="about-content-wrapper" class="order-1">
+              <h3 data-t="about.title" class="text-4xl font-accent font-bold text-foreground mb-6">
+                عن صالون نورا
+              </h3>
+              <p data-t="about.desc" class="text-lg text-foreground/70 mb-8 leading-relaxed">
+                في صالون نورا بيوتى، نؤمن بقوة العناية بالذات التحويلية. فريقنا من المتخصصين المعتمدين مكرس لتقديم خدمات جمال وعافية استثنائية في بيئة فاخرة وودية.
+              </p>
+              <div class="space-y-4">
+                <div class="flex gap-4 items-center">
+                  <div class="flex-shrink-0 w-12 h-12 bg-muted rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-accent fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                  <div>
+                    <p data-t="contact.reviews" class="font-semibold text-foreground">169 تقييم من العملاء</p>
+                    <p data-t="about.satisfied" class="text-sm text-foreground/60">من العملاء الراضين</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="py-20 bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h3 data-t="services.title" class="text-4xl font-accent font-bold text-foreground mb-4">
+              خدماتنا
+            </h3>
+            <div class="w-16 h-1 bg-accent mx-auto rounded-full"></div>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="text-4xl mb-4">🧖</div>
+              <h4 data-t="services.moroccan" class="text-xl font-accent font-bold text-foreground mb-3">الحمام المغربي</h4>
+              <p data-t="services.moroccan.desc" class="text-foreground/70">تجربة منتجع صحي تقليدية مع معالجات مغربية أصلية</p>
+            </div>
+            <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="text-4xl mb-4">✨</div>
+              <h4 data-t="services.facial" class="text-xl font-accent font-bold text-foreground mb-3">تنظيف البشرة</h4>
+              <p data-t="services.facial.desc" class="text-foreground/70">معالجات متخصصة للعناية بالبشرة لجميع أنواع البشرة</p>
+            </div>
+            <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="text-4xl mb-4">💇</div>
+              <h4 data-t="services.hair" class="text-xl font-accent font-bold text-foreground mb-3">خدمات الشعر</h4>
+              <p data-t="services.hair.desc" class="text-foreground/70">صبغ الشعر والتصفيف والعلاجات المتخصصة</p>
+            </div>
+            <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="text-4xl mb-4">👁️</div>
+              <h4 data-t="services.eyebrows" class="text-xl font-accent font-bold text-foreground mb-3">تصميم الحواجب</h4>
+              <p data-t="services.eyebrows.desc" class="text-foreground/70">تشكيل وتصميم احترافي للحواجب</p>
+            </div>
+            <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="text-4xl mb-4">🌟</div>
+              <h4 data-t="services.bleaching" class="text-xl font-accent font-bold text-foreground mb-3">تفتيح البشرة</h4>
+              <p data-t="services.bleaching.desc" class="text-foreground/70">معالجات آمنة وفعالة لتفتيح البشرة</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663596635380/m3AhZVZWf658h5Kix27EfK/moroccan-hammam-Jf7xTPDLciTRDQQFESNkZw.webp" alt="Moroccan Hammam" class="rounded-2xl shadow-lg w-full" />
+            </div>
+            <div>
+              <h3 data-t="services.moroccan" class="text-4xl font-accent font-bold text-foreground mb-6">
+                الحمام المغربي
+              </h3>
+              <p data-t="services.moroccan.longDesc" class="text-lg text-foreground/70 mb-8 leading-relaxed">
+                تجربة حمام مغربي تقليدي أصلي توفر الاسترخاء الكامل والتطهير الطبيعي. يتم استخدام أفضل المنتجات الطبيعية لتنظيف وتنعيم البشرة.
+              </p>
+              <button data-t="hero.cta1" class="bg-accent hover:bg-accent/90 text-accent-foreground text-base px-8 py-4 rounded-lg shadow-md font-medium animate-glow">
+                احجز موعداً
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="py-20 bg-gradient-to-br from-accent/10 to-secondary/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h3 data-t="contact.title" class="text-4xl font-accent font-bold text-foreground mb-4">
+              تواصل معنا
+            </h3>
+            <div class="w-16 h-1 bg-accent mx-auto rounded-full"></div>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <a href="https://maps.app.goo.gl/wMRRqRYRcFnKLNTC6?g_st=ac" target="_blank" rel="noopener noreferrer" class="bg-white rounded-xl p-8 shadow-md text-center hover:shadow-lg transition-all block group transform hover:-translate-y-1">
+              <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-accent group-hover:text-white transition-all">
+                <svg class="w-6 h-6 text-accent group-hover:text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <h4 data-t="contact.location" class="font-accent font-bold text-foreground mb-2">الموقع</h4>
+              <p data-t="contact.address" class="text-sm text-foreground/70 mb-2">ابن باز، حي النخيل، بريدة 52375، المملكة العربية السعودية</p>
+              <span id="maps-cta-text" class="text-xs text-accent font-bold underline block">افتح في خرائط جوجل ↗</span>
+            </a>
+
+            <div class="bg-white rounded-xl p-8 shadow-md text-center hover:shadow-lg transition-all">
+              <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.72.73.73 0 00.9.5l2.45-.81a1 1 0 011.23.63L15 8.28a1 1 0 01-.4 1.05l-2.4 1.6a11.056 11.056 0 004.83 4.83l1.62-2.4a1 1 0 011.05-.4l2.42.42a1 1 0 01.72.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <h4 data-t="contact.phone_label" class="font-accent font-bold text-foreground mb-2">الهاتف</h4>
+              <a href="tel:+966552108882" data-t="contact.phone" class="text-sm text-accent hover:text-accent/80 transition-colors font-medium">
+                +966 55 210 8882
+              </a>
+            </div>
+
+            <div class="bg-white rounded-xl p-8 shadow-md text-center hover:shadow-lg transition-all">
+              <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h4 data-t="contact.hours_label" class="font-accent font-bold text-foreground mb-2">الساعات</h4>
+              <p data-t="contact.hours" class="text-sm text-foreground/70">مفتوح - يغلق الساعة 10 مساءً</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-8 shadow-md text-center hover:shadow-lg transition-all">
+              <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-accent fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </div>
+              <h4 data-t="contact.rating" class="font-accent font-bold text-foreground mb-2">تقييم 4.3/5</h4>
+              <p data-t="contact.reviews" class="text-sm text-foreground/70">169 تقييم من العملاء</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bg-foreground text-background py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid md:grid-cols-3 gap-8 mb-8">
+            <div>
+              <h3 class="text-2xl font-accent font-bold mb-2">صالون نورا بيوتى</h3>
+              <p data-t="footer.location" class="text-background/70">بريدة، المملكة العربية السعودية</p>
+            </div>
+            <div>
+              <h4 data-t="footer.quick_links" class="font-accent font-bold mb-4">الروابط السريعة</h4>
+              <ul class="space-y-2 text-sm text-background/70">
+                <li><a href="#home" data-t="nav.home" class="hover:text-white transition-colors">الرئيسية</a></li>
+                <li><a href="#services" data-t="nav.services" class="hover:text-white transition-colors">الخدمات</a></li>
+                <li><a href="#about" data-t="nav.about" class="hover:text-white transition-colors">عن الصالون</a></li>
+                <li><a href="#contact" data-t="nav.contact" class="hover:text-white transition-colors">اتصل بنا</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 data-t="footer.follow_us" class="font-accent font-bold mb-4">تابعنا</h4>
+              <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 bg-background/10 rounded-lg flex items-center justify-center hover:bg-background/20 transition-colors font-semibold">f</a>
+                <a href="#" class="w-10 h-10 bg-background/10 rounded-lg flex items-center justify-center hover:bg-background/20 transition-colors font-semibold">𝕏</a>
+                <a href="#" class="w-10 h-10 bg-background/10 rounded-lg flex items-center justify-center hover:bg-background/20 transition-colors font-semibold">📷</a>
+              </div>
+            </div>
+          </div>
+          <div class="border-t border-background/10 pt-8 text-center text-sm text-background/50">
+            <p data-t="footer.copyright">© 2026 صالون نورا بيوتى. جميع الحقوق محفوظة.</p>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <script>
+      // Single Source of Translation Key Matrix
+      const translations = {
+        en: {
+          'nav.home': 'Home',
+          'nav.services': 'Services',
+          'nav.about': 'About',
+          'nav.contact': 'Contact',
+          'nav.book': 'Book Now',
+          'hero.title': 'Nora Beauty Salon',
+          'hero.desc': 'Experience the finest beauty treatments in Buraydah. From Moroccan hammam to professional skincare, we offer premium services tailored to your needs.',
+          'hero.cta1': 'Book Appointment',
+          'hero.cta2': 'Learn More',
+          'hero.badge': '✨ Luxury Salon',
+          'about.title': 'About Nora Beauty',
+          'about.desc': 'At Nora Beauty Salon, we believe in the transformative power of self-care. Our team of certified professionals is dedicated to providing exceptional beauty and wellness services in a luxurious, welcoming environment.',
+          'about.rating_label': 'Rating',
+          'about.satisfied': 'From satisfied customers',
+          'services.title': 'Our Services',
+          'services.moroccan': 'Moroccan Hammam',
+          'services.moroccan.desc': 'Traditional spa experience with authentic Moroccan treatments',
+          'services.moroccan.longDesc': 'Experience an authentic traditional Moroccan hammam that provides complete relaxation and natural cleansing. We use the finest natural products to cleanse and soften your skin.',
+          'services.facial': 'Professional Facials',
+          'services.facial.desc': 'Expert skincare treatments for all skin types',
+          'services.hair': 'Hair Services',
+          'services.hair.desc': 'Hair coloring, styling, and care treatments',
+          'services.eyebrows': 'Eyebrow Design',
+          'services.eyebrows.desc': 'Professional eyebrow shaping and design',
+          'services.bleaching': 'Skin Bleaching',
+          'services.bleaching.desc': 'Safe and effective skin lightening treatments',
+          'contact.title': 'Get In Touch',
+          'contact.location': 'Location',
+          'contact.phone_label': 'Phone',
+          'contact.hours_label': 'Hours',
+          'contact.address': 'Ibn Baz, Al-Nakheel District, Buraydah 52375, Saudi Arabia',
+          'contact.phone': '+966 55 210 8882',
+          'contact.hours': 'Open - Closes 10 PM',
+          'contact.rating': '4.3/5 Rating',
+          'contact.reviews': '169 Customer Reviews',
+          'footer.quick_links': 'Quick Links',
+          'footer.follow_us': 'Follow Us',
+          'footer.copyright': '© 2026 Nora Beauty Salon. All rights reserved.',
+          'footer.location': 'Buraydah, Saudi Arabia',
+        },
+        ar: {
+          'nav.home': 'الرئيسية',
+          'nav.services': 'الخدمات',
+          'nav.about': 'عن الصالون',
+          'nav.contact': 'اتصل بنا',
+          'nav.book': 'احجز الآن',
+          'hero.title': 'صالون نورا بيوتى',
+          'hero.desc': 'استمتعي بأفضل خدمات العناية بالجمال في بريدة. من الحمام المغربي إلى العناية بالبشرة الاحترافية، نقدم خدمات فاخرة مصممة خصيصاً لاحتياجاتك.',
+          'hero.cta1': 'احجز موعداً',
+          'hero.cta2': 'اعرف المزيد',
+          'hero.badge': '✨ صالون فاخر',
+          'about.title': 'عن صالون نورا',
+          'about.desc': 'في صالون نورا بيوتى، نؤمن بقوة العناية بالذات التحويلية. فريقنا من المتخصصين المعتمدين مكرس لتقديم خدمات جمال وعافية استثنائية في بيئة فاخرة وودية.',
+          'about.rating_label': 'تقييم',
+          'about.satisfied': 'من العملاء الراضين',
+          'services.title': 'خدماتنا',
+          'services.moroccan': 'الحمام المغربي',
+          'services.moroccan.desc': 'تجربة منتجع صحي تقليدية مع معالجات مغربية أصلية',
+          'services.moroccan.longDesc': 'تجربة حمام مغربي تقليدي أصلي توفر الاسترخاء الكامل والتطهير الطبيعي. يتم استخدام أفضل المنتجات الطبيعية لتنظيف وتنعيم البشرة.',
+          'services.facial': 'تنظيف البشرة',
+          'services.facial.desc': 'معالجات متخصصة للعناية بالبشرة لجميع أنواع البشرة',
+          'services.hair': 'خدمات الشعر',
+          'services.hair.desc': 'صبغ الشعر والتصفيف والعلاجات المتخصصة',
+          'services.eyebrows': 'تصميم الحواجب',
+          'services.eyebrows.desc': 'تشكيل وتصميم احترافي للحواجب',
+          'services.bleaching': 'تفتيح البشرة',
+          'services.bleaching.desc': 'معالجات آمنة وفعالة لتفتيح البشرة',
+          'contact.title': 'تواصل معنا',
+          'contact.location': 'الموقع',
+          'contact.phone_label': 'الهاتف',
+          'contact.hours_label': 'الساعات',
+          'contact.address': 'ابن باز، حي النخيل، بريدة 52375، المملكة العربية السعودية',
+          'contact.phone': '+966 55 210 8882',
+          'contact.hours': 'مفتوح - يغلق الساعة 10 مساءً',
+          'contact.rating': 'تقييم 4.3/5',
+          'contact.reviews': '169 تقييم من العملاء',
+          'footer.quick_links': 'الروابط السريعة',
+          'footer.follow_us': 'تابعنا',
+          'footer.copyright': '© 2026 صالون نورا بيوتى. جميع الحقوق محفوظة.',
+          'footer.location': 'بريدة، المملكة العربية السعودية',
+        }
+      };
+
+      let activeLang = 'ar'; // Baseline default setup values
+
+      function applyLocalization() {
+        const isAr = activeLang === 'ar';
+        document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', activeLang);
+
+        // Lock down persistent naming rules
+        document.getElementById('nav-logo').innerText = isAr ? 'صالون نورا بيوتى' : 'Nora Beauty Salon';
+        document.getElementById('lang-toggle-btn').innerText = isAr ? 'English' : 'العربية';
+        document.getElementById('maps-cta-text').innerText = isAr ? 'افتح في خرائط جوجل ↗' : 'Open in Google Maps ↗';
+
+        // Layout restructuring matching layout flow specs
+        const aboutGrid = document.getElementById('about-grid');
+        const imgWrap = document.getElementById('about-image-wrapper');
+        const contentWrap = document.getElementById('about-content-wrapper');
+        if (isAr) {
+          imgWrap.className = 'order-2';
+          contentWrap.className = 'order-1';
+        } else {
+          imgWrap.className = 'order-1';
+          contentWrap.className = 'order-2';
+        }
+
+        // Adjust hero background canvas overlay gradient matching direction metrics
+        const gradientOverlay = document.getElementById('hero-gradient');
+        if (isAr) {
+          gradientOverlay.className = 'absolute inset-0 bg-gradient-to-l from-background/95 to-background/40';
+        } else {
+          gradientOverlay.className = 'absolute inset-0 bg-gradient-to-r from-background/95 to-background/40';
+        }
+
+        // Node element injection mapping iteration loop
+        document.querySelectorAll('[data-t]').forEach(el => {
+          const transKey = el.getAttribute('data-t');
+          if (translations[activeLang][transKey]) {
+            el.innerText = translations[activeLang][transKey];
+          }
+        });
+      }
+
+      // Event Listeners registration assignment
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        activeLang = activeLang === 'en' ? 'ar' : 'en';
+        applyLocalization();
+      });
+
+      window.addEventListener('scroll', () => {
+        const navBar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+          navBar.classList.remove('bg-transparent');
+          navBar.classList.add('bg-background/95', 'backdrop-blur', 'shadow-md');
+        } else {
+          navBar.classList.remove('bg-background/95', 'backdrop-blur', 'shadow-md');
+          navBar.classList.add('bg-transparent');
+        }
+      });
+
+      // Execute baseline loading initialization settings
+      applyLocalization();
+    </script>
+  </body>
+</html>
